@@ -1,0 +1,75 @@
+# ===========================
+# Back (Spring Boot / Maven)
+# ===========================
+
+### Build output ###
+Back/target/
+!Back/.mvn/wrapper/maven-wrapper.jar
+
+### Generated files ###
+Back/output.fo
+Back/output.pdf
+Back/updatedTemplate.docx
+Back/HELP.md
+
+### Environment / secrets ###
+Back/.env
+Back/src/main/resources/application-local.properties
+Back/src/main/resources/application-local.yml
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# ===========================
+# Front (React / Node)
+# ===========================
+
+### Dependencies ###
+Front/node_modules/
+
+### Production build ###
+Front/build/
+
+### Environment variables ###
+Front/.env
+Front/.env.local
+Front/.env.development.local
+Front/.env.test.local
+Front/.env.production.local
+
+### Logs ###
+Front/npm-debug.log*
+Front/yarn-debug.log*
+Front/yarn-error.log*
+
+# ===========================
+# IDE and editors
+# ===========================
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ===========================
+# OS files
+# ===========================
+.DS_Store
+Thumbs.db
