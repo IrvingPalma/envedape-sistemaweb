@@ -1,0 +1,33 @@
+.multa-card {
+    flex: 0 1 calc(50% - 20px); /* Cada card ocupará el 50% del ancho disponible menos el gap */
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    padding: 16px;
+    transition: transform 0.2s;
+    width: 50%;
+    cursor: pointer; /* Cambia el cursor a un puntero */
+  }
+  
+  .multa-card:hover {
+    transform: scale(1.02);
+  }
+  
+  .multa-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    margin-right: 16px;
+  }
+  
+  .multa-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .multa-info p {
+    margin: 4px 0;
+  }

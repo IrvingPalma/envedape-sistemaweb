@@ -1,0 +1,23 @@
+/* src/App.css */
+
+.layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #122B52;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.content {
+  flex-grow: 1;
+  overflow-y: auto;
+  background-color: #f0f0f0;
+}

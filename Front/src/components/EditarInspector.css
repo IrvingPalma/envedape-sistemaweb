@@ -1,0 +1,243 @@
+.editar-inspector-management {
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-image: url('../assets/fondo15.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Lexend";
+}
+
+.editar-inspector-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 20px;
+}
+
+.editar-inspector-header .editar-inspector-back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: black;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.editar-inspector-header .editar-inspector-back-button svg {
+  color: white;
+}
+
+.editar-inspector-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+.editar-inspector-container {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  width: 50%;
+  display: flex;
+  gap: 20px;
+}
+
+.editar-inspector-photo-upload {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  margin-top: 9%;
+}
+
+.editar-inspector-photo-placeholder {
+  width: 200px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+}
+
+.editar-inspector-photo-preview {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.editar-inspector-edit-icon {
+  position: absolute;
+  bottom: 30px;
+  right: 50px;
+  background-color: white;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.editar-inspector-inputs {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editar-inspector-input-group {
+  width: 100%;
+}
+
+.editar-inspector-input-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.editar-inspector-input-group input {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-family: "Lexend";
+}
+
+.editar-inspector-buttons {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.editar-inspector-buttons button {
+  padding: 10px 20px;
+  background-color: #2AB2FF;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: "Lexend";
+  transition: background-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.editar-inspector-buttons button:hover {
+  background-color: #1A91DA;
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.editar-inspector-embarcaciones-list {
+  width: 45%;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 15px; /* Añadido para bordes curvos */
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.editar-inspector-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 20px; /* Añadido para espacio al final */
+}
+
+.editar-inspector-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  cursor: grab;
+  width: 75%; /* Añadido para evitar que ocupe todo el ancho */
+  margin: 0 auto 20px; /* Centramos el card y añadimos margen inferior */
+}
+
+.editar-inspector-card:active {
+  cursor: grabbing;
+}
+
+.editar-inspector-card-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.editar-inspector-card-content {
+  text-align: center;
+}
+
+.editar-inspector-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.editar-inspector-modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.editar-inspector-modal-content.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.editar-inspector-modal-content h2 {
+  margin: 0;
+}
+
+.editar-inspector-drag-drop-container {
+  display: flex;
+  gap: 20px;
+}
+
+.editar-inspector-cards-container.assigned {
+  width: 100%;
+  background-color: rgba(72, 204, 247, 0.5);
+  border-radius: 15px; /* Añadido para bordes curvos */
+}
+
+.editar-inspector-cards-container.available {
+  width: 100%;
+  background-color: rgba(77, 255, 138, 0.5);
+  border-radius: 15px; /* Añadido para bordes curvos */
+}
+
+.editar-inspector-cards-container h3 {
+  text-align: center; /* Centrado del título */
+  text-decoration: underline; /* Subrayado del título */
+}

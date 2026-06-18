@@ -1,0 +1,139 @@
+.reports {
+    background-image: url('../assets/fondo15.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 95vh;
+    padding: 20px;
+    color: white;
+    font-family: "Lexend";
+  }
+  
+  .reports h1 {
+    text-align: left;
+    margin-bottom: 40px;
+  }
+  
+  .report-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 10%;
+  }
+  
+  .report-button {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  
+  .report-button:hover {
+    transform: scale(1.05);
+  }
+  
+  .report-button img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.3s;
+    border-radius: 8px;
+  }
+  
+  .report-button:hover img {
+    filter: grayscale(0%);
+  }
+  
+  .report-info {
+    margin-top: -4px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 8px;
+    width: 500px;
+  }
+  
+  .report-info span {
+    display: block;
+    font-size: 24px;
+    color: #122B52;
+  }
+  
+  .report-info p {
+    font-size: 16px;
+    color: #122B52;
+    margin-top: 5px;
+  }
+  
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    font-family: "Lexend", sans-serif;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    width: 80%;
+    max-width: 500px;
+    font-family: "Lexend", sans-serif;
+}
+
+.modal-content.success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-content h2 {
+    margin: 0;
+    font-family: "Lexend", sans-serif;
+    color: #122B52;
+}
+
+.button-primary {
+    padding: 10px 20px;
+    background-color: #2AB2FF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "Lexend", sans-serif;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button-primary:hover {
+    background-color: #1A91DA;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.button-secondary {
+    padding: 10px 20px;
+    background-color: #f0f0f0;
+    color: #122B52;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "Lexend", sans-serif;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button-secondary:hover {
+    background-color: #dcdcdc;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.error-message {
+    color: red;
+    font-family: "Lexend", sans-serif;
+}

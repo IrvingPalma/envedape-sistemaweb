@@ -1,0 +1,104 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  width: 250px;
+  background-color: #122B52;
+  color: white;
+  padding: 20px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  background-color: #34495E;
+  font-family: "Lexend";
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.profile-pic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.profile-info div {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-name {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.profile-entity {
+  font-size: 14px;
+  margin-top: 4px; /* Añade un pequeño margen entre el nombre y la entidad */
+}
+
+.divider {
+  height: 2px;
+  background-color: white;
+  margin: 20px 0;
+}
+
+.navigation-buttons {
+  flex-grow: 1;
+}
+
+.navigation-buttons button {
+  display: flex;
+  align-items: center;
+  background-color: #34495E;
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  transition: background-color 0.3s;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: "Lexend";
+  border-radius: 10px;
+}
+
+.button-icon {
+  margin-right: 10px;
+  min-width: 26px;
+}
+
+.button-text {
+  flex-grow: 1;
+  text-align: left;
+}
+
+.navigation-buttons button:hover {
+  background-color: #2AB2FF;
+}
+
+.logout-section {
+  padding-top: 20px;
+  margin-bottom: 40px;
+}
+
+.logout-button {
+  background-color: #E74C3C;
+  color: white;
+  border: none;
+  padding: 15px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-family: "Lexend";
+  width: 100%;
+  border-radius: 10px;
+  align-items: center;
+}
+
+.logout-button:hover {
+  background-color: #C0392B;
+}

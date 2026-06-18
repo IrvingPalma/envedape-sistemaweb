@@ -1,0 +1,207 @@
+.embarcacion-management {
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background-image: url('../assets/fondo15.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Lexend";
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.header .back-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: black;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.header .back-button svg {
+    color: white;
+}
+
+.create-embarcacion-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    width:85%;
+    display: flex;
+    gap: 20px;
+    margin-left: 5%;
+    align-items: center;
+    height: 68%;
+}
+
+.create-embarcacion-photo-upload {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    width: 350px; /* Tamaño aumentado */
+    height: 350px; /* Tamaño aumentado */
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    cursor: pointer;
+}
+
+.photo-placeholder {
+    width: 350px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+}
+
+.photo-preview {
+    width: 350px;
+    height: 350px;
+    object-fit: cover; /* Ajuste para que la imagen llene el contenedor sin deformarse */
+    object-position: center; /* Centra la imagen dentro del contenedor */
+}
+
+.edit-icon {
+    position: absolute;
+    bottom: 15%; /* Ajusta la posición del ícono según el tamaño del círculo */
+    right: 15%; /* Ajusta la posición del ícono según el tamaño del círculo */
+    background-color: white;
+    border-radius: 50%;
+    padding: 10px; /* Aumenta el tamaño del ícono para que sea más visible */
+    cursor: pointer;
+    z-index: 10; /* Asegúrate de que el ícono esté sobre la imagen */
+}
+
+.create-embarcacion-input-group2 {
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.create-embarcacion-input-group2 label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.create-embarcacion-input-group2 input {
+    width: 280% ;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: "Lexend";
+}
+
+.create-embarcacion-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.button-enabled {
+    padding: 10px 20px;
+    background-color: #2AB2FF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10%;
+    margin-left: 230%;
+    font-family: "Lexend";
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button-enabled:hover {
+    background-color: #1A91DA;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.button-disabled {
+    padding: 10px 20px;
+    background-color: #cccccc;
+    color: #666666;
+    border: none;
+    border-radius: 5px;
+    margin-top: 10%;
+    margin-left: 230%;
+    font-family: "Lexend";
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.modal {    
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 3%;
+    border-radius: 8px;
+    text-align: center;
+    width: 15%;
+}
+
+.modal-content.success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modal-content.success h2 {
+    margin-top: 7%;
+}
+
+.modal-content h2 {
+    margin: 0;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    background-color: #2AB2FF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "Lexend";
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-buttons button:hover {
+    background-color: #1A91DA;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.alert-icon {
+    width: 50px; /* Ajusta el tamaño según sea necesario */
+    height: 50px;
+    margin-bottom: 20px;
+}
