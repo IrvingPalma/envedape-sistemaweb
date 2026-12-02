@@ -90,3 +90,12 @@ fastApiProject/**/.venv/
 # Claves de Azure
 infra/secretos.json
 infra/*.params.json
+
+# ===========================
+# iOS (Xcode / SwiftUI)
+# ===========================
+ios/**/xcuserdata/
+ios/**/*.xcuserstate
+ios/DerivedData/
+ios/build/
+.DS_Store
