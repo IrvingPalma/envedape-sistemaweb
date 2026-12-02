@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="4dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Imagen de la embarcación -->
+        <ImageView
+            android:id="@+id/ivFoto"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:clipToOutline="true"
+            android:background="@drawable/rounded_corners_30dp"/>
+
+        <!-- Icono de resultado (Check o X) -->
+        <ImageView
+            android:id="@+id/ivResultadoIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignBottom="@id/ivFoto"
+            android:layout_alignEnd="@id/ivFoto"
+            android:layout_margin="8dp"
+            android:visibility="gone"/>
+
+        <!-- Contenedor de información -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/ivFoto"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Nombre de la embarcación -->
+            <TextView
+                android:id="@+id/tvNombreEmbarcacion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nombre Embarcación"
+                android:textSize="18sp"
+                android:textColor="@android:color/black"
+                android:fontFamily="@font/lexend_bold" />
+
+            <!-- Fecha de inspección -->
+            <TextView
+                android:id="@+id/tvFecha"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Inspeccionada el: 05 de Mayo de 2024"
+                android:textSize="14sp"
+                android:textColor="@android:color/black"
+                android:fontFamily="@font/lexend_regular" />
+
+            <!-- Descripción del resultado -->
+            <TextView
+                android:id="@+id/tvResultado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="La embarcación no presento capturas de especies en periodo de veda durante su ultima inspección"
+                android:textSize="14sp"
+                android:textColor="#888585"
+                android:fontFamily="@font/lexend_regular" />
+
+            <!-- Contenedor para matrícula y botón de detalle -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <!-- Número de matrícula -->
+                <TextView
+                    android:id="@+id/tvMatricula"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="No. Matricula: A9023JY3UHDFZX"
+                    android:textSize="14sp"
+                    android:textColor="@android:color/black"
+                    android:fontFamily="@font/lexend_regular" />
+
+                <!-- Botón Ver Detalle -->
+                <Button
+                    android:id="@+id/btnVerDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ver detalle"
+                    android:textSize="11sp"
+                    android:background="@drawable/selected_filter_button"
+                    android:textColor="@android:color/white"
+                    android:fontFamily="@font/lexend_regular" />
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

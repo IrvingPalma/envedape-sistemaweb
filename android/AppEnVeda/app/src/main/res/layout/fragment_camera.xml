@@ -1,0 +1,57 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/viewFinder"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewImages"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:orientation="horizontal"
+        android:layout_gravity="top"
+        android:padding="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_gravity="bottom"
+        android:padding="16dp"
+        android:layout_marginBottom="80dp"> <!-- Este margen evitará que se solapen con la barra de navegación -->
+
+        <Button
+            android:id="@+id/selectFromGalleryButton"
+            android:layout_width="0dp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/selected_filter_button"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Galería" />
+
+        <Button
+            android:id="@+id/captureButton"
+            android:layout_width="0dp"
+            android:textColor="#FFFFFF"
+            android:layout_height="wrap_content"
+            android:background="@drawable/selected_filter_button"
+            android:layout_weight="1"
+            android:text="Capturar" />
+
+        <Button
+            android:id="@+id/submitButton"
+            android:layout_width="0dp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/selected_filter_button"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Enviar" />
+    </LinearLayout>
+</FrameLayout>

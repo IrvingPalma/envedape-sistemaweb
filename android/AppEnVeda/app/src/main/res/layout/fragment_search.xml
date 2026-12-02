@@ -1,0 +1,87 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="@android:color/white"
+    android:layout_height="match_parent"
+    tools:context=".SearchFragment">
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/tvTitleSearch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Utilice los filtros"
+        android:textColor="#001645"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/lexend"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp" />
+
+    <!-- Filtros -->
+    <LinearLayout
+        android:id="@+id/filtersLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvTitleSearch"
+        android:layout_marginTop="16dp"
+        android:background="@android:color/white"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp">
+
+        <!-- Filtro más recientes -->
+        <Button
+            android:id="@+id/btnMasRecientes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Más recientes"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:fontFamily="@font/lexend"
+            android:background="@drawable/selected_filter_button"
+            android:layout_marginEnd="8dp"
+            android:padding="10dp"/>
+
+        <!-- Filtro embarcación -->
+        <Button
+            android:id="@+id/btnEmbarcacion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Embarcación"
+            android:textColor="#969696"
+            android:textSize="13sp"
+            android:fontFamily="@font/lexend"
+            android:background="@drawable/unselected_filter_button"
+            android:layout_marginEnd="8dp"
+            android:padding="10dp"/>
+
+        <!-- Filtro infractores -->
+        <Button
+            android:id="@+id/btnInfractores"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Infractores"
+            android:textColor="#969696"
+            android:textSize="13sp"
+            android:fontFamily="@font/lexend"
+            android:background="@drawable/unselected_filter_button"
+            android:padding="10dp"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/filtersLayout"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp" />
+
+</RelativeLayout>

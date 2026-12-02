@@ -1,0 +1,87 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:background="@android:color/white"
+    android:layout_height="match_parent"
+    tools:context=".HomeFragment">
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/tvTitleHome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Próximas especies en veda"
+        android:textColor="#001645"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/lexend"
+        android:layout_marginTop="16dp"
+        android:layout_marginStart="16dp" />
+
+    <!-- Filtros -->
+    <LinearLayout
+        android:id="@+id/filtersLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvTitleHome"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal"
+        android:background="@android:color/white"
+        android:gravity="center_vertical"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp">
+
+        <!-- Filtro seleccionado -->
+        <Button
+            android:id="@+id/btnMasCercanas"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Más cercanas"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:fontFamily="@font/lexend"
+            android:background="@drawable/selected_filter_button"
+            android:layout_marginEnd="8dp"
+            android:padding="10dp"/>
+
+        <!-- Filtros no seleccionados -->
+        <Button
+            android:id="@+id/btnMasAntiguas"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Más antiguas"
+            android:textColor="#969696"
+            android:textSize="16sp"
+            android:fontFamily="@font/lexend"
+            android:background="@drawable/unselected_filter_button"
+            android:layout_marginEnd="8dp"
+            android:padding="10dp"/>
+
+        <Button
+            android:id="@+id/btnUbicacion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Ubicación"
+            android:textColor="#969696"
+            android:textSize="16sp"
+            android:fontFamily="@font/lexend"
+            android:background="@drawable/unselected_filter_button"
+            android:padding="10dp"/>
+
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/filtersLayout"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="100dp"
+        android:paddingEnd="16dp" />
+
+</RelativeLayout>

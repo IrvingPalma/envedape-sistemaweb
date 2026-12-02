@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">AppEnVeda</string>
+    <string name="logo_superior">Logo superior del Ministerio de la Producción</string>
+    <string name="background_image">Imagen de fondo de corales</string>
+    <string name="imagen_inferior">Imagen inferior de corales</string>
+    <string name="profile_picture">Profile Picture</string>
+    <string name="menu">Menu</string>
+    <string name="image_preview">Image Preview</string>
+</resources>

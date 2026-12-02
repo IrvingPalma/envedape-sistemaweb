@@ -1,0 +1,42 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="200dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#001645"
+    android:padding="8dp"
+    android:layout_margin="8dp"
+    android:gravity="center">
+
+    <ImageView
+        android:id="@+id/ivSpeciesImage"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:scaleType="centerCrop"
+        android:background="@drawable/rounded_corner_background" />
+
+    <TextView
+        android:id="@+id/tvNombreComun"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        android:fontFamily="@font/lexend_semibold"
+        android:gravity="center"
+        android:shadowColor="#00D1FF"
+        android:shadowDx="0"
+        android:shadowDy="0"
+        android:shadowRadius="8" />
+
+    <Button
+        android:id="@+id/btnConocerMas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=" Conocer mas... "
+        android:alpha="0.8"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        android:fontFamily="@font/lexend"
+        android:backgroundTint="#A4A4A4"
+        android:background="@drawable/rounded_button_background"
+        android:layout_marginTop="8dp" />
+</LinearLayout>

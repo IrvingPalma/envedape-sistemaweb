@@ -1,0 +1,32 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainTabsActivity">
+
+    <include
+        android:id="@+id/topBar"
+        layout="@layout/fragment_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"/>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        app:itemIconTint="@drawable/bottom_nav_item_selector"
+        app:itemBackground="@drawable/bottom_nav_icon_background"
+        app:itemTextColor="@android:color/transparent"
+        app:menu="@menu/bottom_nav_menu"
+        android:background="@android:color/white"
+        app:labelVisibilityMode="labeled"
+        android:elevation="0dp" />
+</RelativeLayout>

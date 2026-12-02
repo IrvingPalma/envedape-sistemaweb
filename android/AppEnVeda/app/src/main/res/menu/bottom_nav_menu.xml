@@ -1,0 +1,22 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home_selector"
+        android:title=""/>
+    <item
+        android:id="@+id/nav_search"
+        android:icon="@drawable/ic_search_selector"
+        android:title=""/>
+    <item
+        android:id="@+id/nav_camera"
+        android:icon="@drawable/ic_camera_selector"
+        android:title=""/>
+    <item
+        android:id="@+id/nav_book"
+        android:icon="@drawable/ic_book_selector"
+        android:title=""/>
+    <item
+        android:id="@+id/nav_event"
+        android:icon="@drawable/ic_event_selector"
+        android:title=""/>
+</menu>

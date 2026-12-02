@@ -1,0 +1,5 @@
+<!-- res/drawable/card_background_selector.xml -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/card_selected_background" android:state_selected="true"/>
+    <item android:drawable="@drawable/card_background1"/>
+</selector>
