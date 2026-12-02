@@ -6,13 +6,16 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-public interface S3Service {
+public interface StorageService {
 
     String uploadFile(MultipartFile file, String fileName);
-    List<String> listFiles(String prefix);
-    void deleteFile(String fileName);
-     File convertMultiPartFileToFile(MultipartFile file);
+
     String uploadFile(File file, String fileName);
-    File downloadFile(String fileName) throws IOException ;
-    void createFolder(String folderName);
+
+    List<String> listFiles(String prefix);
+
+    void deleteFile(String fileName);
+
+    /** Descarga una plantilla de reporte a un archivo temporal. */
+    File downloadTemplate(String fileName) throws IOException;
 }

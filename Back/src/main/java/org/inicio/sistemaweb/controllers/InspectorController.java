@@ -30,7 +30,7 @@ public class InspectorController {
     private InspectorServiceImpl service;
 
     @Autowired
-    private S3Service s3Service;
+    private StorageService storageService;
 
     @Autowired
     private PasswordService passwordService;
@@ -240,7 +240,7 @@ public class InspectorController {
         String originalFilename = file.getOriginalFilename();
         String fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
         String fileName = "inspectores/" + inspector.getId_inspector() + fileExtension;
-        String imageUrl = s3Service.uploadFile(file, fileName);
+        String imageUrl = storageService.uploadFile(file, fileName);
         inspector.setImageUrl(imageUrl);
 
         // Actualizar el inspector con la URL de la imagen
@@ -321,10 +321,10 @@ public class InspectorController {
                 String fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
 
                 String oldFileName = inspectorDb.getImageUrl().substring(inspectorDb.getImageUrl().lastIndexOf("/") + 1);
-                s3Service.deleteFile("inspectores/" + oldFileName);
+                storageService.deleteFile("inspectores/" + oldFileName);
 
                 String fileName = "inspectores/" + inspectorDb.getId_inspector() + fileExtension;
-                String imageUrl = s3Service.uploadFile(file, fileName);
+                String imageUrl = storageService.uploadFile(file, fileName);
                 inspectorDb.setImageUrl(imageUrl);
             }
 

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.inicio.sistemaweb.models.entities.Embarcacion;
 import org.inicio.sistemaweb.models.entities.EmbarcacionDTO;
 import org.inicio.sistemaweb.services.EmbarcacionService;
-import org.inicio.sistemaweb.services.S3Service;
+import org.inicio.sistemaweb.services.StorageService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +26,7 @@ public class EmbarcacionController {
     private EmbarcacionService service;
 
     @Autowired
-    private S3Service s3Service;
+    private StorageService storageService;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -126,7 +126,7 @@ public class EmbarcacionController {
 
         // Generate the file name and upload the file
         String fileName = "embarcaciones/" + UUID.randomUUID() + fileExtension;  // Use a UUID to avoid duplicate file names
-        String imageUrl = s3Service.uploadFile(file, fileName);
+        String imageUrl = storageService.uploadFile(file, fileName);
         embarcacion.setImageUrl(imageUrl);
 
         Embarcacion savedEmbarcacion = service.save(embarcacion);
@@ -174,11 +174,11 @@ public class EmbarcacionController {
 
             String oldImageUrl = embarcacionDb.getImageUrl();
             if (oldImageUrl != null && !oldImageUrl.isEmpty()) {
-                s3Service.deleteFile("embarcaciones/" + id + oldImageUrl.substring(oldImageUrl.lastIndexOf(".")));
+                storageService.deleteFile("embarcaciones/" + id + oldImageUrl.substring(oldImageUrl.lastIndexOf(".")));
             }
 
             String fileName = "embarcaciones/" + id + fileExtension;
-            String imageUrl = s3Service.uploadFile(file, fileName);
+            String imageUrl = storageService.uploadFile(file, fileName);
             embarcacionDb.setImageUrl(imageUrl);
         }
 

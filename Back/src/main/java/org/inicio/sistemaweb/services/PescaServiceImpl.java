@@ -31,7 +31,7 @@ public class PescaServiceImpl implements PescaService {
     @Autowired
     private JdbcTemplate jdbcTemplate;
     @Autowired
-    private S3Service s3Service;
+    private StorageService storageService;
 
     @Autowired
     private RestTemplate restTemplate;
@@ -101,9 +101,7 @@ public class PescaServiceImpl implements PescaService {
         boolean successFound = false;
         Map<String, Object> resultadoPositivo = null;
 
-        // Crear la carpeta en S3
         String folderName = "pescas/" + pescaId;
-        s3Service.createFolder(folderName);
         System.out.println("fotos: " + files.size());
 
         for (MultipartFile file : files) {
@@ -125,9 +123,9 @@ public class PescaServiceImpl implements PescaService {
                 throw new RuntimeException("Error al transferir el archivo", e);
             }
 
-            // Subir el archivo a S3
+            // Subir el archivo al almacenamiento
             String fileName = folderName + "/" + newFilename;
-            String url = s3Service.uploadFile(newFile, fileName);
+            String url = storageService.uploadFile(newFile, fileName);
 
             // Actualizar el registro con la URL
             String updateQuery = "UPDATE pesca_fotos SET foto_url = ? WHERE id = ?";
@@ -148,17 +146,15 @@ public class PescaServiceImpl implements PescaService {
                         String imageContentBase64 = (String) firstResult.get("image_content");
                         byte[] imageContent = Base64.getDecoder().decode(imageContentBase64);
 
-                        // Guardar la nueva imagen en S3 con el mismo nombre que la imagen original
+                        // Guardar la nueva imagen en el almacenamiento con el mismo nombre que la imagen original
                         try (FileOutputStream fos = new FileOutputStream(newFile)) {
                             fos.write(imageContent);
                         } catch (IOException e) {
                             throw new RuntimeException("Error al escribir la nueva imagen en el sistema de archivos", e);
                         }
-                        String newUrl = s3Service.uploadFile(newFile, fileName);
+                        String newUrl = storageService.uploadFile(newFile, fileName);
                         jdbcTemplate.update(updateQuery, newUrl, fotoId);
 
-                        // Eliminar la imagen original del S3
-                        s3Service.deleteFile(url);
 
                         // Reemplazar la URL en la respuesta
                         firstResult.put("foto_url", newUrl);

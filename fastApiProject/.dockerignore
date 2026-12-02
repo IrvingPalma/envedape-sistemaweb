@@ -1,0 +1,10 @@
+.idea
+venv
+.venv
+**/__pycache__
+**/traced_model.pt
+app/inference
+app/runs/detect
+runs
+**/weights/*.pt
+!app/runs/train/yolov7-fishes/weights/best.pt

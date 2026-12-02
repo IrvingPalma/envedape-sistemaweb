@@ -73,3 +73,20 @@ Front/yarn-error.log*
 # ===========================
 .DS_Store
 Thumbs.db
+
+# Datos personales (DNI, celulares, claves cifradas)
+Dump/
+infra/import.sql
+
+# Detector de peces: pesos del modelo (GitHub no acepta archivos de mas de 100 MB)
+fastApiProject/**/*.pt
+fastApiProject/.idea/
+fastApiProject/**/__pycache__/
+fastApiProject/app/inference/
+fastApiProject/app/runs/detect/
+fastApiProject/**/venv/
+fastApiProject/**/.venv/
+
+# Claves de Azure
+infra/secretos.json
+infra/*.params.json

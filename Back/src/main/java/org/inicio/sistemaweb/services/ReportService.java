@@ -14,14 +14,14 @@ import java.util.logging.Logger;
 public class ReportService {
 
     @Autowired
-    private S3Service s3Service;
+    private StorageService storageService;
 
     private static final Logger logger = Logger.getLogger(ReportService.class.getName());
 
     public byte[] generatePdfFromTemplate(Map<String, Object> data, String templatePath, boolean isMultaReport) {
         try {
-            // Descargar la plantilla desde S3
-            File templateFile = s3Service.downloadFile(templatePath);
+            // Descargar la plantilla desde el almacenamiento
+            File templateFile = storageService.downloadTemplate(templatePath);
 
             // Cargar el documento de la plantilla
             Document doc = new Document(templateFile.getAbsolutePath());
