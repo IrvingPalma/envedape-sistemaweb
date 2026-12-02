@@ -23,5 +23,11 @@ data = data.replace(S3, sys.argv[1].rstrip("/").encode())
 data, quitadas = re.subn(
     rb"(?m)^SET (?:@MYSQLDUMP_TEMP_LOG_BIN|@@SESSION\.SQL_LOG_BIN|@@GLOBAL\.GTID_PURGED).*\r?\n",
     b"", data)
+# En el dump de embarcacion, el CREATE TABLE no sigue el orden de los datos:
+# el cuarto valor es el id (coincide con inspector_embarcacion: 17, 18, 33, 34, 35)
+viejo = b"INSERT INTO `embarcacion` VALUES"
+assert data.count(viejo) == 1
+data = data.replace(viejo, b"INSERT INTO `embarcacion` (activo, tripulacion, carga, id_embarcacion, "
+                    b"representante_id, celular, matricula, nombres, url) VALUES")
 (root / "infra" / "import.sql").write_bytes(data)
 print(f"{len(files)} tablas, {urls} URL cambiadas, {quitadas} líneas de superusuario quitadas")
