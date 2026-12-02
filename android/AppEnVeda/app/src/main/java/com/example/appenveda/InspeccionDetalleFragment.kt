@@ -15,7 +15,7 @@ import java.io.IOException
 
 class InspeccionDetalleFragment : Fragment() {
 
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
 
     private lateinit var ivFotoEmbarcacion: ImageView
     private lateinit var tvNombreEmbarcacion: TextView

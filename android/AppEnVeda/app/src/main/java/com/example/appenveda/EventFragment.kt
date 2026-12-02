@@ -24,7 +24,7 @@ class EventFragment : Fragment() {
     private lateinit var recyclerViewEspecies: RecyclerView
     private lateinit var especieAdapter: EspecieCalAdapter
     private lateinit var tvNoEspecies: TextView
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

@@ -15,7 +15,7 @@ import java.io.IOException
 
 class ResetPasswordActivity : AppCompatActivity() {
 
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
     private var isRequestInProgress = false
 
     private lateinit var etNewPassword: EditText

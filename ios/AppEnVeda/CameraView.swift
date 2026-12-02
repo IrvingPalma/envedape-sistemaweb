@@ -422,10 +422,12 @@ struct CameraView: View {
     // MARK: - submitPhotos (equivalente a pescas/subir en Android)
     func submitPhotos() {
         let token = appViewModel.token
-        guard let url = URL(string: "http://3.12.134.84/api/pescas/subir") else { return }
+        guard let url = URL(string: "\(ApiConfig.baseUrl)/pescas/subir") else { return }
         
         let boundary = "Boundary-\(UUID().uuidString)"
         var request = URLRequest(url: url)
+        // El detector puede tardar en encender
+        request.timeoutInterval = 240
         request.httpMethod = "POST"
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
@@ -487,7 +489,7 @@ struct CameraView: View {
     
     // MARK: - registrarNuevaPesca (equivalente a /pescas en Android)
     func registrarNuevaPesca() {
-        guard let url = URL(string: "http://3.12.134.84/api/pescas") else { return }
+        guard let url = URL(string: "\(ApiConfig.baseUrl)/pescas") else { return }
         let token = appViewModel.token
         
         // Ejemplo de JSON igual que en Android:
@@ -544,7 +546,7 @@ struct CameraView: View {
         }
         let token = appViewModel.token
         
-        let urlString = "http://3.12.134.84/api/embarcaciones/informacion/inspector/\(inspectorId)"
+        let urlString = "\(ApiConfig.baseUrl)/embarcaciones/informacion/inspector/\(inspectorId)"
         guard let url = URL(string: urlString) else { return }
         
         var req = URLRequest(url: url)
@@ -577,7 +579,7 @@ struct CameraView: View {
     
     // MARK: - registrarInspeccion (equivalente a /inspecciones/registrar)
     func registrarInspeccion() {
-        guard let url = URL(string: "http://3.12.134.84/api/inspecciones/registrar") else { return }
+        guard let url = URL(string: "\(ApiConfig.baseUrl)/inspecciones/registrar") else { return }
         let token = appViewModel.token
         
         // Ejemplo JSON esperado:

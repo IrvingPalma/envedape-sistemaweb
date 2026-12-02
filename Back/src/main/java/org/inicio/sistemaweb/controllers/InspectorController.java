@@ -39,6 +39,9 @@ public class InspectorController {
     private EmailService emailService;
 
     @Autowired
+    private CodigoRecuperacionService codigoRecuperacionService;
+
+    @Autowired
     private EmbarcacionService embarcacionService;
 
     @Autowired
@@ -91,6 +94,7 @@ public class InspectorController {
             // Guardar el código de recuperación en la base de datos (por ejemplo, en una columna temporal)
             inspector.setCodigoRecuperacion(codigoRecuperacion);
             service.update2(inspector);
+            codigoRecuperacionService.registrar(inspector.getId_inspector());
 
             // Enviar el correo con el código de recuperación
             String emailBody = "<h1>Recuperación de Contraseña</h1>" +
@@ -114,24 +118,18 @@ public class InspectorController {
         String correo = request.get("correo");
         String codigoRecuperacion = request.get("codigo");
 
-        System.out.println("Request recibido para validar código: correo=" + correo + ", codigo=" + codigoRecuperacion);
 
         Optional<Inspector> inspectorOptional = service.findByCorreo(correo).stream().findFirst();
 
         if (inspectorOptional.isPresent()) {
             Inspector inspector = inspectorOptional.get();
-            System.out.println("Inspector encontrado: " + inspector.getCodigoRecuperacion());
-            System.out.println("Inspector encontrado: " + inspector.getCorreo());
 
-            if (codigoRecuperacion.equals(inspector.getCodigoRecuperacion())) {
-                System.out.println("Código de recuperación válido");
+            if (codigoRecuperacionService.esValido(inspector.getId_inspector(), codigoRecuperacion, inspector.getCodigoRecuperacion())) {
                 return ResponseEntity.ok(Map.of("success", true, "message", "Código de recuperación válido"));
             } else {
-                System.out.println("Código de recuperación inválido");
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("success", false, "reason", "Código de recuperación inválido"));
             }
         } else {
-            System.out.println("Correo no encontrado");
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("success", false, "reason", "Correo no encontrado"));
         }
     }
@@ -145,11 +143,18 @@ public class InspectorController {
 
         if (inspectorOptional.isPresent()) {
             Inspector inspector = inspectorOptional.get();
+                if (!codigoRecuperacionService.esValido(inspector.getId_inspector(), request.get("codigo"), inspector.getCodigoRecuperacion())) {
+                    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("success", false, "reason", "Código de recuperación inválido"));
+                }
+                if (nuevaContrasena == null || nuevaContrasena.isBlank()) {
+                    return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("success", false, "reason", "Contraseña vacía"));
+                }
                 // Cifrar la nueva contraseña y guardarla
                 String encodedPassword = passwordService.encodePassword(nuevaContrasena);
                 inspector.setContrasena(encodedPassword);
                 inspector.setCodigoRecuperacion(null); // Limpiar el código de recuperación
                 service.update2(inspector);
+                codigoRecuperacionService.borrar(inspector.getId_inspector());
 
                 return ResponseEntity.ok(Map.of("success", true, "message", "Contraseña cambiada con éxito"));
 

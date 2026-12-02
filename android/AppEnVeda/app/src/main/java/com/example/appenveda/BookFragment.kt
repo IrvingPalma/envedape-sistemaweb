@@ -29,7 +29,7 @@ class BookFragment : Fragment() {
     private lateinit var recyclerViewAllSpecies: RecyclerView
     private lateinit var tvNombreComun: TextView
     private lateinit var tvNombreCientifico: TextView
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

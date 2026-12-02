@@ -12,6 +12,7 @@ param mailUsername string
 @secure()
 param mailPassword string
 param tag string
+param backendTag string = 'v2'
 
 resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
   name: 'enveda-identity'
@@ -75,7 +76,7 @@ resource backend 'Microsoft.App/containerApps@2024-03-01' = {
       containers: [
         {
           name: 'backend'
-          image: '${registry}/backend:${tag}'
+          image: '${registry}/backend:${backendTag}'
           resources: { cpu: json('1.0'), memory: '2Gi' }
           env: [
             { name: 'DB_URL', value: 'jdbc:mysql://${mysqlHost}:3306/sistemagestion?sslMode=REQUIRED' }

@@ -22,7 +22,7 @@ class SearchViewModel: ObservableObject {
     }
     
     // Aquí puedes configurar tu BASE_URL
-    private let baseURL = "http://3.12.134.84/api"
+    private let baseURL = ApiConfig.baseUrl
     
     // Esta función se llama la primera vez (p.e. en onAppear)
     // y también cada vez que cambie el filtro.

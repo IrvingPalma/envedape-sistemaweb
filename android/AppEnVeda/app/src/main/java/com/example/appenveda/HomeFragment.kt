@@ -25,7 +25,7 @@ class HomeFragment : Fragment() {
     private lateinit var btnUbicacion: Button
     private lateinit var recyclerView: RecyclerView
     private lateinit var especieAdapter: EspecieAdapter
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

@@ -16,7 +16,7 @@ import java.io.IOException
 
 class LoginActivity : AppCompatActivity() {
 
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
     private var isRequestInProgress = false
 
     private lateinit var etEmail: EditText
@@ -122,7 +122,6 @@ class LoginActivity : AppCompatActivity() {
             override fun onResponse(call: Call, response: Response) {
                 Log.d("LoginActivity", "Respuesta recibida del servidor")
                 val responseData = response.body?.string()
-                Log.d("LoginActivity", "Response Data: $responseData")
 
                 runOnUiThread {
                     isRequestInProgress = false

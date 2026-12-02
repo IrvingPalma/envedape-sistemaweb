@@ -13,7 +13,7 @@ import java.io.IOException
 
 class VerifyCodeActivity : AppCompatActivity() {
 
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
     private var isRequestInProgress = false
 
     private lateinit var etCode: EditText

@@ -13,7 +13,7 @@ import java.io.IOException
 
 class RecoverPasswordActivity : AppCompatActivity() {
 
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
     private var isRequestInProgress = false
 
     private lateinit var etEmail: EditText

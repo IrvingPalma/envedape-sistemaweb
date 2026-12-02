@@ -8,7 +8,7 @@
 import Foundation
 
 struct ApiConfig {
-    static let baseUrl = "http://3.12.134.84/api"
+    static let baseUrl = "https://frontend.salmonsand-b03866ab.eastus2.azurecontainerapps.io/api"
 }
 
 struct LoginResponse: Decodable {

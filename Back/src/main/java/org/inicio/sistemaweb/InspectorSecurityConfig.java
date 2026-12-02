@@ -32,9 +32,7 @@ public class InspectorSecurityConfig {
     public SecurityFilterChain inspectorSecurityFilterChain(HttpSecurity http) throws Exception {
         http.cors().and().csrf().disable()
                 .authorizeHttpRequests((requests) -> requests
-                        .requestMatchers("/api/login/**", "/inspectores/recuperar", "/inspectores/validar-codigo").permitAll()
-                        // Desactivado: no comprueba el codigo de recuperacion
-                        .requestMatchers("/inspectores/cambiar-contrasena").denyAll()
+                        .requestMatchers("/api/login/**", "/inspectores/recuperar", "/inspectores/validar-codigo", "/inspectores/cambiar-contrasena").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling().authenticationEntryPoint(new JwtAuthenticationEntryPoint())

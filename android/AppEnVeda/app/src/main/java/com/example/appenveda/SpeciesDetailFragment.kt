@@ -27,7 +27,7 @@ class SpeciesDetailFragment : Fragment() {
     private lateinit var btnFavorite: ImageButton
     private lateinit var btnBack: ImageView
     private lateinit var ivMenu: ImageView
-    private val client = OkHttpClient()
+    private val client = ApiConfig.client
 
     private var speciesId: Int = 0
     private var inspectorId: Long = 0

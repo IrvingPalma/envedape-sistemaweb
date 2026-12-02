@@ -12,7 +12,7 @@ class HomeViewModel: ObservableObject {
     @Published var filtroSeleccionado: String = "mas_cercanas"
     
     func fetchEspecies(token: String) {
-        guard let url = URL(string: "http://3.12.134.84/api/api/especies?filtro=\(filtroSeleccionado)") else { return }
+        guard let url = URL(string: "\(ApiConfig.baseUrl)/api/especies?filtro=\(filtroSeleccionado)") else { return }
         var request = URLRequest(url: url)
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         

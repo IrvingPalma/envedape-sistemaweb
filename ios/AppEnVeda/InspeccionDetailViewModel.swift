@@ -12,7 +12,7 @@ class InspeccionDetailViewModel: ObservableObject {
     
     // Método para realizar la llamada a /inspecciones/detalle/{id}
     func fetchInspeccionDetalle(inspeccionId: Int, token: String) {
-        let baseURL = "http://3.12.134.84/api"
+        let baseURL = ApiConfig.baseUrl
         let urlString = "\(baseURL)/inspecciones/detalle/\(inspeccionId)"
         guard let url = URL(string: urlString) else {
             print("URL mal formada: \(urlString)")
