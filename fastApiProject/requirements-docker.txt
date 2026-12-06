@@ -1,18 +1,6 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-# YOLOv7 no funciona con torch >= 2.6 ni numpy >= 1.24
-torch==2.3.1+cpu
-torchvision==0.18.1+cpu
-numpy==1.23.5
-setuptools<81
-opencv-python-headless==4.10.0.84
+ultralytics==8.4.220
+opencv-python-headless
 fastapi==0.115.6
 uvicorn==0.34.0
 python-multipart==0.0.20
-pandas==2.0.3
-scipy==1.10.1
-matplotlib==3.7.5
-seaborn==0.13.2
-pyyaml
-tqdm
-requests
-pillow
+httpx==0.28.1

@@ -99,3 +99,7 @@ ios/**/*.xcuserstate
 ios/DerivedData/
 ios/build/
 .DS_Store
+
+# Entrenamiento de YOLO26 (13 GB de fotos)
+yolo26/
+fastApiProject/pruebas/

@@ -13,6 +13,7 @@ param mailUsername string
 param mailPassword string
 param tag string
 param backendTag string = 'v2'
+param detectorTag string = 'yolo26'
 
 resource identity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' existing = {
   name: 'enveda-identity'
@@ -44,7 +45,7 @@ resource detector 'Microsoft.App/containerApps@2024-03-01' = {
       containers: [
         {
           name: 'detector'
-          image: '${registry}/detector:${tag}'
+          image: '${registry}/detector:${detectorTag}'
           resources: { cpu: json('2.0'), memory: '4Gi' }
         }
       ]
